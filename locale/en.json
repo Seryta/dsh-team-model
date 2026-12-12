@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Team collaboration and model routing",
+    "description": "Sets the default collaboration mode for new sessions and gives every non-Lead teammate one shared provider, model, and reasoning effort; can optionally apply the same route to plain background subagents and forks. Named model presets can replace the main conversation model picker with one-click choices."
+  }
+}

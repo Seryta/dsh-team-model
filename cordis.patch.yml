@@ -1,0 +1,16 @@
+# dsh-team-model —— Agent Teams 模型路由的 Host 半。
+# 唯一 Host entry：id 固定为 dsh-team-model，用户层（profile 的 cordis.patch.yml）可按该 id
+# 覆写 config，作为 provider/model/reasoningEffort/maxTokens/includeSubagents/defaultTeamEnabled
+# 的初始默认值；
+# 设置页写入的 $DSH_HOME/dsh-team-model.json 优先于这里。
+#
+# includeSubagents 默认 false：只有团队 teammate 用这套路由。开启后，内置 spawn/fork 的普通
+# 后台 subagent（delivery: parent、不预留 childId、后端支持 agentOptions）也套用同一套路由，
+# 不需要启用 Agent Teams。调用方显式传的模型参数优先；workflow 的 caller 委派与外部后端不受影响。
+#
+# defaultTeamEnabled 默认 false：打开后，为全新根会话和复用的空白草稿写入团队模式；
+# agent/created 覆盖 startup/resume，Web sessionController.create 覆盖存活草稿复用。
+# 已有 turn/start 或显式 team/mode 时保留原选择，clear/compact 不处理。
+- insert:
+    - id: dsh-team-model
+      name: '@dsh-external/dsh-team-model'

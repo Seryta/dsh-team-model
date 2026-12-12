@@ -10,5 +10,10 @@ declare module 'react' {
   export function useRef<T>(initial: T): MutableRefObject<T>
   export function useState<T>(initial: T | (() => T)): [T, (value: T | ((prev: T) => T)) => void]
   export function useEffect(effect: () => void | (() => void), deps?: readonly unknown[]): void
+  export function useLayoutEffect(effect: () => void | (() => void), deps?: readonly unknown[]): void
   export function useMemo<T>(factory: () => T, deps: readonly unknown[]): T
+}
+
+declare module 'react-dom' {
+  export function createPortal(children: any, container: any, key?: string | number): any
 }
